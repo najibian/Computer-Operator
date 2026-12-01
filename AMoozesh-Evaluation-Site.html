@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ارزیابی عملکردی پنج درس اول یازده قدم تا ویندوز ۱۱ برای پسران ۱۶ ساله؛ نتایج ملموس، امن و قابل ارزیابی.">
+  <title>ارزیابی عملکردی پنج درس اول | یازده قدم تا ویندوز ۱۱</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --surface:#ffffff;
+      --text:#10243d;
+      --muted:#52657e;
+      --line:#d9e2ef;
+      --blue:#2457e6;
+      --blue-soft:#eaf0ff;
+      --green:#147a5a;
+      --green-soft:#e8f6ef;
+      --amber:#9a5a00;
+      --amber-soft:#fff3dd;
+      --red:#a33a32;
+      --red-soft:#fff0ed;
+      --shadow:0 18px 45px rgba(22,42,78,.08);
+      --radius:18px;
+      --max:1180px;
+      --font:Tahoma,"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      --num:"Dastkhat FaNum",Tahoma,system-ui,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      line-height:1.95;
+      font-size:15px;
+    }
+    a{color:var(--blue);text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%;height:auto}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .skip-link{
+      position:absolute;inset-inline-start:-999px;top:8px;z-index:100;
+      background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;
+    }
+    .skip-link:focus{inset-inline-start:12px}
+    .container{max-width:var(--max);margin-inline:auto;padding-inline:18px}
+    .topbar{
+      position:sticky;top:0;z-index:20;
+      background:rgba(255,255,255,.94);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;max-width:var(--max);margin-inline:auto}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--text)}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#2457e6,#147a5a);color:white;display:grid;place-items:center;font-weight:900}
+    .nav{display:flex;gap:8px;flex-wrap:wrap}
+    .nav a{color:var(--muted);font-size:13px;padding:6px 9px;border-radius:999px}
+    .nav a:hover{background:var(--blue-soft);color:var(--blue);text-decoration:none}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{
+      border:1px solid var(--line);background:var(--surface);color:var(--text);
+      border-radius:12px;padding:10px 14px;min-height:42px;font-weight:700;
+    }
+    .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+    .btn.primary:hover{background:#193fa0}
+    .btn.soft{background:var(--blue-soft);border-color:#cbd8ff;color:var(--blue)}
+    .btn.danger{background:var(--red-soft);border-color:#f0c8c2;color:var(--red)}
+    .hero{padding:42px 0 24px}
+    .hero-card{
+      background:linear-gradient(135deg,#ffffff,#f8fbff);
+      border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+      padding:28px;display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:center;
+    }
+    .eyebrow{color:var(--blue);font-weight:800;font-size:12px;letter-spacing:0}
+    h1{margin:8px 0 12px;font-size:clamp(28px,4vw,46px);line-height:1.35}
+    .lead{color:var(--muted);font-size:17px;margin:0}
+    .hero-stats{display:grid;gap:10px}
+    .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+    .stat strong{display:block;font-size:24px;font-family:var(--num);color:var(--blue)}
+    .stat span{color:var(--muted);font-size:13px}
+    .section{padding:28px 0}
+    .section-title{margin:0 0 8px;font-size:24px}
+    .section-subtitle{margin:0 0 18px;color:var(--muted)}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+      padding:18px;box-shadow:0 8px 24px rgba(22,42,78,.045)
+    }
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;margin-bottom:8px}
+    .pill.blue{background:var(--blue-soft);color:var(--blue)}
+    .pill.green{background:var(--green-soft);color:var(--green)}
+    .pill.amber{background:var(--amber-soft);color:var(--amber)}
+    .notice{border-inline-start:5px solid var(--blue);background:var(--blue-soft);border-radius:14px;padding:14px 16px}
+    .notice.safe{border-inline-start-color:var(--green);background:var(--green-soft)}
+    .notice.warn{border-inline-start-color:var(--amber);background:var(--amber-soft)}
+    .lesson{margin-top:18px;overflow:hidden}
+    .lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+    .lesson-number{font-family:var(--num);font-size:13px;color:var(--muted)}
+    .lesson-title{margin:4px 0 6px;font-size:22px}
+    .lesson-key{font-size:12px;color:var(--muted);background:#f3f6fb;border:1px solid var(--line);border-radius:999px;padding:4px 9px;direction:ltr}
+    .lesson-section{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .lesson-section h4{margin:0 0 8px;font-size:16px;color:var(--blue)}
+    ol,ul{margin:8px 0;padding-inline-start:24px}
+    li{margin:6px 0}
+    code,kbd{font-family:Consolas,"Courier New",monospace;direction:ltr;display:inline-block;background:#f3f6fb;border:1px solid var(--line);border-radius:7px;padding:1px 6px;font-size:.92em}
+    kbd{background:#eef3fb;border-bottom-width:2px}
+    pre{background:#0f172a;color:#e5edf9;border-radius:14px;padding:14px;overflow:auto;direction:ltr;text-align:left;line-height:1.7}
+    pre code{background:transparent;border:0;color:inherit;padding:0}
+    .result-box{background:#fbfcff;border:1px dashed #c9d5ec;border-radius:14px;padding:12px}
+    .criteria{margin:0;padding-inline-start:22px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+    table{width:100%;border-collapse:collapse;min-width:760px}
+    th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+    th{background:#f3f6fb;color:#223755;font-size:13px}
+    tr:last-child td{border-bottom:0}
+    .score-form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .score-lesson{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .score-lesson h3{margin:0 0 10px}
+    .criterion{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:#fbfcff}
+    .criterion .name{font-weight:750}
+    .radio-group{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .radio-group label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:5px 9px;background:white;font-size:13px}
+    .radio-group input{accent-color:var(--blue)}
+    .score-summary{
+      display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;
+      position:sticky;bottom:10px;margin-top:16px;padding:14px;border:1px solid #c9d8ff;border-radius:16px;
+      background:rgba(255,255,255,.96);box-shadow:var(--shadow);
+    }
+    .score-summary strong{font-size:22px;font-family:var(--num);color:var(--blue)}
+    .progress{height:10px;background:#e8eef8;border-radius:999px;overflow:hidden;margin-top:8px}
+    .progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .2s ease}
+    .checklist{display:grid;gap:10px}
+    .check-item{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+    .check-item input{margin-top:6px;accent-color:var(--green)}
+    .template{display:grid;gap:12px}
+    .template textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:var(--font);line-height:1.8}
+    .footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center}
+    .no-print{}
+    .high-contrast{--bg:#ffffff;--surface:#ffffff;--text:#000000;--muted:#1f2937;--line:#64748b;--blue:#0033a0;--green:#005f3c}
+    .high-contrast .card,.high-contrast .score-form,.high-contrast .check-item{border-width:2px}
+    @media(max-width:900px){
+      .hero-card{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .topbar-inner{align-items:flex-start}
+      .nav{display:none}
+    }
+    @media(max-width:620px){
+      .criterion{grid-template-columns:1fr}
+      .radio-group{justify-content:flex-start}
+      .topbar-inner{flex-direction:column}
+      .actions{width:100%}
+      .actions .btn{flex:1}
+    }
+    @media print{
+      body{background:white;color:black;font-size:12pt}
+      .topbar,.no-print,.actions,.skip-link{display:none!important}
+      .container{max-width:none;padding:0}
+      .card,.lesson,.score-form{box-shadow:none;border:1px solid #999;break-inside:avoid}
+      .lesson{break-before:page}
+      .score-summary{position:static;box-shadow:none}
+      a{color:black;text-decoration:none}
+    }
+  </style>
+</head>
+<body data-persona="facilitator-encourager-learning-friend" data-audience="boys-16">
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">۱۱</span>
+        <span>یازده قدم تا ویندوز ۱۱</span>
+      </a>
+      <nav class="nav" aria-label="ناوبری اصلی">
+        <a href="#safe">محیط امن</a>
+        <a href="#lessons">پنج درس اول</a>
+        <a href="#scoring">نمره‌دهی</a>
+        <a href="#checklist">چک‌لیست</a>
+        <a href="#report">گزارش</a>
+      </nav>
+      <div class="actions">
+        <button class="btn soft" id="contrastBtn" type="button" aria-pressed="false">کنتراست</button>
+        <button class="btn primary" id="printBtn" type="button">چاپ / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-card">
+          <div>
+            <span class="eyebrow">ارزیابی عملکردی · بدون ماشین‌حساب</span>
+            <h1>ارزیابی عملکردی پنج درس اول ویندوز ۱۱</h1>
+            <p class="lead">
+              این سایت همان ارزیابی عملکردی را به‌صورت وب‌سایت آماده استفاده تبدیل کرده است.
+              پنج درس اول <code>desktop</code>, <code>search</code>, <code>files</code>, <code>network</code>, <code>display</code>
+              با وظیفه‌های واقعی، نتیجهٔ ملموس، معیارهای قابل مشاهده، ایمنی، بازگشت تغییرات و نمره‌دهی ۰ تا ۲ پوشش داده شده‌اند.
+            </p>
+            <p class="notice safe no-print" style="margin-top:16px">
+              <strong>تسهیلگر، مشوق و دوست یادگیری برای پسر ۱۶ ساله:</strong>
+              همراهی کن، آفرین بده، کمک را کم و کم کن، اما شواهد قابل مشاهده را نگه دار. امنیت و صداقت توصیه‌ای را بر نمره مقدم می‌دانیم.
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="خلاصه ارزیابی">
+            <div class="stat"><strong>۵</strong><span>درس اول</span></div>
+            <div class="stat"><strong>۲۰</strong><span>معیار قابل مشاهده</span></div>
+            <div class="stat"><strong>۴۰</strong><span>حداکثر نمره</span></div>
+            <div class="stat"><strong>۰</strong><span>سؤال ماشین‌حساب</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safe">
+      <div class="container">
+        <h2 class="section-title">محیط امن تمرین</h2>
+        <p class="section-subtitle">قبل از شروع، این قوانین را بخوانید. تمام خروجی‌ها باید قابل بازبینی و بدون اطلاعات شخصی باشند.</p>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="pill green">فایل امن</span>
+            <h3>پوشهٔ آزمایشی</h3>
+            <p>یک پوشه مثل <code>Documents\ارزیابی-ویندوز</code> بسازید. فقط <code>note.txt</code> و فایل‌های ساخته‌شده برای امتحان را تغییر دهید.</p>
+          </article>
+          <article class="card">
+            <span class="pill blue">بدون افشا</span>
+            <h3>حریم خصوصی</h3>
+            <p>نام، ایمیل، رمز وای‌فای، پین، رمز ورود، عکس شخصی، پیام واقعی، تکلیف واقعی یا اطلاعات حساب را در گزارش و تصویر قرار ندهید.</p>
+          </article>
+          <article class="card">
+            <span class="pill amber">بازگشت‌پذیر</span>
+            <h3>بدون آسیب</h3>
+            <p><code>Shift + Delete</code> روی فایل واقعی ممنوع است. تنظیمات شبکه، حساب، صدا، صفحه و اعلان‌ها تغییر نکنند یا حالت اولیه برگردانده شود.</p>
+          </article>
+        </div>
+        <div class="notice safe" style="margin-top:16px">
+          <strong>نکتهٔ درس:</strong> در فایل اصلی برخی نمونه‌های درس از ماشین‌حساب استفاده می‌کنند، اما این ارزیابی عملکردی هیچ سؤال یا وظیفه‌ای دربارهٔ ماشین‌حساب ندارد؛ همان مهارت‌ها با <code>Notepad</code>, <code>note.txt</code>, صفحهٔ درس یا تصویر امن سنجیده می‌شوند.
+        </div>
+        <pre><code>Documents\ارزیابی-ویندوز\
+  اصل\
+    note.txt
+  نسخه‌ها\
+    note.txt
+  گزارش\
+    desktop-report.txt
+    search-report.txt
+    search-crop.png
+    files-report.txt
+    network-report.txt
+    display-report.txt</code></pre>
+      </div>
+    </section>
+
+    <section class="section" id="lessons">
+      <div class="container">
+        <h2 class="section-title">پنج درس اول و وظیفه‌های عملکردی</h2>
+        <p class="section-subtitle">هر درس جداگانه قابل انجام است. نتیجهٔ ملموس را نگه دارید و معیارها را با شواهد واقعی بررسی کنید.</p>
+
+        <article class="card lesson" id="lesson-desktop">
+          <div class="lesson-head">
+            <div>
+              <div class="lesson-number">درس ۱</div>
+              <h3 class="lesson-title">دسکتاپ و منوی استارت</h3>
+              <span class="lesson-key">key: desktop</span>
+            </div>
+            <span class="pill blue">۸ امتیاز</span>
+          </div>
+
+          <div class="lesson-section">
+            <h4>وظیفه</h4>
+            <p>با منوی استارت، دسکتاپ، نوار وظیفه، تنظیمات سریع و قفل امن، یک سناریوی کاری کوتاه انجام دهید و خروجی را ثبت کنید.</p>
+            <ol>
+              <li>با <kbd>Win</kbd> منوی استارت را باز کنید. اگر برنامه روی دسکتاپ نیست، آن را پیدا کنید؛ مثلاً <code>Notepad</code>، نه ماشین‌حساب.</li>
+              <li>یک جمله بنویسید و با <kbd>Ctrl</kbd> + <kbd>S</kbd> در پوشهٔ آزمایشی ذخیره کنید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>D</kbd> یا کوچک‌کردن پنجره، دسکتاپ را ببینید و بدون بستن برنامه برگردید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>A</kbd> پنل <code>Quick Settings</code> را باز کنید، فقط بخوانید، بدون تغییر ببندید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>L</kbd> صفحه را قفل کنید. برای تمرین فقط نحوهٔ قفل بودن و بازگشت را نشان دهید.</li>
+              <li>فرق <code>Sleep</code>, <code>Restart</code>, <code>Shut down</code> را توضیح دهید؛ هیچ‌کدام را اجرا نکنید.</li>
+            </ol>
+          </div>
+
+          <div class="lesson-section result-box">
+            <h4>نتیجهٔ ملموس</h4>
+            <ul>
+              <li><code>desktop-note.txt</code> ذخیره‌شده</li>
+              <li><code>desktop-report.txt</code> شامل روش باز کردن برنامه، ذخیره، فرق کوچک‌کردن/بستن، وضعیت <code>Quick Settings</code>, حالت قفل و فرق <code>Sleep</code>/<code>Restart</code>/<code>Shut down</code>/<code>Win + L</code></li>
+              <li>هیچ رمز یا اطلاعات شخصی ثبت نشده</li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <h4>معیارهای قابل مشاهده</h4>
+            <ul class="criteria">
+              <li>برنامه از استارت پیدا و باز شده، نه از وب‌سایت.</li>
+              <li><kbd>Ctrl</kbd> + <kbd>S</kbd> و مسیر ذخیره صحیح است.</li>
+              <li>پنجره بسته نشده؛ فقط مخفی/کوچک شده و کار قبلی برگشته.</li>
+              <li><kbd>Win</kbd> + <kbd>D</kbd> و <kbd>Win</kbd> + <kbd>A</kbd> درست اجرا شده.</li>
+              <li><kbd>Win</kbd> + <kbd>L</kbd> اجرا شده و تنظیمات تغییر نکرده.</li>
+              <li>فرق خاموشی، خواب، راه‌اندازی دوباره و قفل درست تشخیص داده شده.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card lesson" id="lesson-search">
+          <div class="lesson-head">
+            <div>
+              <div class="lesson-number">درس ۲</div>
+              <h3 class="lesson-title">جستجو و دسترسی سریع</h3>
+              <span class="lesson-key">key: search</span>
+            </div>
+            <span class="pill blue">۸ امتیاز</span>
+          </div>
+
+          <div class="lesson-section">
+            <h4>وظیفه</h4>
+            <p>یک برنامه یا فایل آزمایشی را پیدا کنید، میانبر بسازید، زبان ورودی را بررسی کنید، و از بخشی از صفحه یک تصویر برش‌خورده بسازید.</p>
+            <ol>
+              <li>با <kbd>Win</kbd> + <kbd>S</kbd> منوی جستجو را باز کنید و <code>Notepad</code> را پیدا کنید.</li>
+              <li>فایل <code>note.txt</code> را در پوشهٔ آزمایشی پیدا کنید.</li>
+              <li>برنامه یا پوشه را <code>Pinned</code> / <code>Pin to Start</code> کنید؛ اگر چنین گزینه‌ای نیست، روش دسترسی سریع موجود را ثبت کنید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>Space</kbd> وضعیت زبان ورودی را بررسی کنید و بدون نیاز تغییر ندهید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> ابزار برش را باز کنید؛ <code>Rectangle</code> را انتخاب کنید.</li>
+              <li>فقط بخش امن و لازم را انتخاب کنید؛ نام، پیام شخصی، ساعت، اعلان یا اطلاعات دیگر در محدوده نباشد.</li>
+              <li>تصویر را در <code>Paint</code> با <kbd>Ctrl</kbd> + <kbd>V</kbd> بچسبانید و به نام <code>search-crop.png</code> ذخیره کنید.</li>
+            </ol>
+            <p class="notice" style="margin-top:12px"><strong>بدون ماشین‌حساب:</strong> مهارت برش با <code>note.txt</code> یا بخش امن یک صفحه درس سنجیده می‌شود.</p>
+          </div>
+
+          <div class="lesson-section result-box">
+            <h4>نتیجهٔ ملموس</h4>
+            <ul>
+              <li><code>search-crop.png</code></li>
+              <li><code>search-report.txt</code> شامل مسیر <kbd>Win</kbd> + <kbd>S</kbd>, نام برنامه/فایل، مسیر <code>note.txt</code>, روش دسترسی سریع، وضعیت زبان، تأیید برش و عدم افشای اطلاعات شخصی</li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <h4>معیارهای قابل مشاهده</h4>
+            <ul class="criteria">
+              <li><kbd>Win</kbd> + <kbd>S</kbd> درست اجرا شده.</li>
+              <li>برنامه و فایل آزمایشی پیدا شده.</li>
+              <li>تفاوت جستجوی نام برنامه و جستجوی فایل تشخیص داده شده.</li>
+              <li>دسترسی سریع در گزارش درست ثبت شده.</li>
+              <li><kbd>Win</kbd> + <kbd>Space</kbd> فقط بررسی زبان شده.</li>
+              <li><kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, <code>Rectangle</code>, <code>Paint</code> + <kbd>Ctrl</kbd> + <kbd>V</kbd> درست استفاده شده.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card lesson" id="lesson-files">
+          <div class="lesson-head">
+            <div>
+              <div class="lesson-number">درس ۳</div>
+              <h3 class="lesson-title">مدیریت فایل و پوشه</h3>
+              <span class="lesson-key">key: files</span>
+            </div>
+            <span class="pill blue">۸ امتیاز</span>
+          </div>
+
+          <div class="lesson-section">
+            <h4>وظیفه</h4>
+            <p>پوشهٔ آزمایشی منظم بسازید، مسیر بخوانید، فایل را کپی/انتقال دهید، جستجو کنید، پسوند را ببینید، و نسخهٔ آزمایشی را حذف و بازیابی کنید.</p>
+            <ol>
+              <li>با <kbd>Win</kbd> + <kbd>E</kbd> <code>File Explorer</code> را باز کنید.</li>
+              <li>در <code>Documents</code> پوشهٔ <code>ارزیابی-ویندوز</code> بسازید؛ درون آن <code>اصل</code>, <code>نسخه‌ها</code>, <code>گزارش</code> بسازید.</li>
+              <li><code>note.txt</code> را در <code>اصل</code> ذخیره کنید.</li>
+              <li>مسیر فعلی را بخوانید؛ با <kbd>Alt</kbd> + <kbd>D</kbd> مسیر متنی ببینید؛ با <kbd>Esc</kbd> برگردید؛ با <kbd>Alt</kbd> + <kbd>←</kbd> برگردید؛ با <kbd>Alt</kbd> + <kbd>↑</kbd> یک سطح بالا بروید.</li>
+              <li>اگر زبانه وجود دارد، دو پوشه را در دو زبانه باز نگه دارید؛ <kbd>Ctrl</kbd> + <kbd>T</kbd>; اگر ندارید <kbd>Ctrl</kbd> + <kbd>N</kbd> را ثبت کنید.</li>
+              <li><code>note.txt</code> را با <kbd>Ctrl</kbd> + <kbd>C</kbd> کپی و در <code>نسخه‌ها</code> با <kbd>Ctrl</kbd> + <kbd>V</kbd> بچسبانید.</li>
+              <li>یک فایل آزمایشی را با <kbd>Ctrl</kbd> + <kbd>X</kbd> انتقال دهید؛ پیش از <code>Replace</code> نام و تاریخ را بررسی کنید؛ در تردید لغو کنید.</li>
+              <li>با <kbd>Ctrl</kbd> + <kbd>F</kbd> یا کادر <code>Search</code> به دنبال <code>note</code> بگردید؛ دو هم‌نام را از روی مسیرشان تشخیص دهید.</li>
+              <li><code>View → Details</code>, <code>Date modified</code>, <code>View → Show → File name extensions</code> را بررسی کنید.</li>
+              <li>فقط <code>note.txt</code> داخل <code>نسخه‌ها</code> را <kbd>Delete</kbd> کنید؛ اگر حذف دائمی پیشنهاد شد لغو کنید؛ <kbd>Shift</kbd> + <kbd>Delete</kbd> نزنید.</li>
+              <li><code>Recycle Bin</code> را باز کنید؛ <code>Original Location</code>, <code>Date Deleted</code> را بررسی کنید؛ <code>Restore</code> بزنید.</li>
+              <li>به <code>نسخه‌ها</code> برگردید؛ فایل را باز کنید؛ نسخهٔ دیگر در <code>اصل</code> دست‌نخورده باشد.</li>
+            </ol>
+          </div>
+
+          <div class="lesson-section result-box">
+            <h4>نتیجهٔ ملموس</h4>
+            <pre><code>Documents\ارزیابی-ویندوز\
+  اصل\
+    note.txt
+  نسخه‌ها\
+    note.txt
+  گزارش\
+    files-report.txt</code></pre>
+            <ul>
+              <li><code>note.txt</code> in <code>اصل</code></li>
+              <li>restored <code>note.txt</code> in <code>نسخه‌ها</code></li>
+              <li><code>files-report.txt</code> با مسیر، روش رفت‌وبرگشت، فرق کپی/انتقال، نتیجه جستجو، پسوند، محل حذف، <code>Original Location</code>, <code>Restore</code>, و تأیید دست‌نخورده بودن نسخهٔ اصلی</li>
+            </ul>
+          </div>
+
+          <div class="lesson-section">
+            <h4>معیارهای قابل مشاهده</h4>
+            <ul class="criteria">
+              <li><kbd>Win</kbd> + <kbd>E</kbd> درست اجرا شده.</li>
+              <li>پوشه و زیرپوشه‌ها با نام درست ساخته شده.</li>
+              <li>نسخه‌ها و مسیرها درست هستند.</li>
+              <li>فرق <kbd>Alt</kbd> + <kbd>←</kbd> و <kbd>Alt</kbd> + <kbd>↑</kbd> درست است.</li>
+              <li><kbd>Ctrl</kbd> + <kbd>C</kbd> کپی، <kbd>Ctrl</kbd> + <kbd>X</kbd> انتقال است.</li>
+              <li>پیش از <code>Replace</code> بررسی انجام شده.</li>
+              <li><code>Restore</code> فایل را به محل قبل برگردانده.</li>
+              <li>دادهٔ واقعی تغییر نکرده؛ <kbd>Shift</kbd> + <kbd>Delete</kbd> استفاده نشده.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card lesson" id="lesson-network">
+          <div class="lesson-head">
+            <div>
+              <div class="lesson-number">درس ۴</div>
+              <h3 class="lesson-title">اینترنت و حساب کاربری</h3>
+              <span class="lesson-key">key: network</span>
+            </div>
+            <span class="pill blue">۸ امتیاز</span>
+          </div>
+
+          <div class="lesson-section">
+            <h4>وظیفه</h4>
+            <p>بدون تغییر شبکه یا حساب، وضعیت اتصال، نوع حساب، و تفاوت قفل/خروج را بخوانید و گزارش ایمن تولید کنید.</p>
+            <ol>
+              <li>با <kbd>Win</kbd> + <kbd>A</kbd> <code>Quick Settings</code> را باز کنید؛ روی فلش کنار <code>Wi-Fi</code> بزنید، نه خود نشان Wi-Fi.</li>
+              <li>نام شبکهٔ مجاز را از منبع معتبر بررسی کنید؛ رمز شبکه ثبت نشود.</li>
+              <li>وضعیت <code>Connected</code> یا <code>No internet</code> را بخوانید؛ Wi-Fi روشن یعنی اینترنت دسترسی‌پذیر نیست.</li>
+              <li>با <kbd>Win</kbd> + <kbd>I</kbd> وارد <code>Network &amp; internet</code> شوید؛ نوع <code>Wi-Fi</code>/<code>Ethernet</code> و متن وضعیت را بخوانید.</li>
+              <li>اگر اجازه دارید، صفحهٔ شناخته‌شدهٔ آموزشی را باز کنید؛ تنظیمات شبکه تغییر نکند.</li>
+              <li>به <code>Settings → Accounts → Your info</code> بروید؛ نوع حساب را فقط بخوانید؛ <code>Local Account</code>, <code>Microsoft account</code>, <code>school account</code> یا متن مشابه را ثبت کنید؛ اطلاعات شخصی افشا نشود.</li>
+              <li>فرق <kbd>Win</kbd> + <kbd>L</kbd> (قفل؛ جلسه و برنامه‌ها باز می‌مانند) با <code>Sign out</code> (پایان جلسه پس از ذخیره) را توضیح دهید؛ از حساب خارج نشوید.</li>
+            </ol>
+            <pre><code>نوع اتصال: ...
+وضعیت گزارش‌شده: ...
+شبکه مجاز یا اتصال کابلی: ...
+نوع حساب: ...
+برای ترک کوتاه میز: قفل کردن (Win + L)
+برای پایان نوبت در رایانهٔ مشترک: ذخیره، سپس Sign out
+اطلاعات رمز/پین/نام/ایمیل: ثبت نشد
+تغییر شبکه یا حساب: انجام نشد</code></pre>
+          </div>
+
+          <div class="lesson-section result-box">
+            <h4>نتیجهٔ ملموس</h4>
+            <p><code>network-report.txt</code> در پوشهٔ آزمایشی.</p>
+          </div>
+
+          <div class="lesson-section">
+            <h4>معیارهای قابل مشاهده</h4>
+            <ul class="criteria">
+              <li><kbd>Win</kbd> + <kbd>A</kbd> درست اجرا شده.</li>
+              <li>فرق فلش کنار Wi-Fi و خود نشان Wi-Fi مشخص است.</li>
+              <li>نوع اتصال و متن وضعیت دقیق ثبت شده.</li>
+              <li>فرق Wi-Fi روشن با <code>Connected</code>/<code>No internet</code> درست گفته شده.</li>
+              <li><code>Settings → Accounts → Your info</code> درست پیمایش شده.</li>
+              <li>نوع حساب بدون افشای اطلاعات شخصی ثبت شده.</li>
+              <li>فرق قفل و <code>Sign out</code> درست توضیح داده شده.</li>
+              <li>شبکه، حساب و تنظیمات واقعی تغییر نکرده.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card lesson" id="lesson-display">
+          <div class="lesson-head">
+            <div>
+              <div class="lesson-number">درس ۵</div>
+              <h3 class="lesson-title">صفحه، صدا و اعلان‌ها</h3>
+              <span class="lesson-key">key: display</span>
+            </div>
+            <span class="pill blue">۸ امتیاز</span>
+          </div>
+
+          <div class="lesson-section">
+            <h4>وظیفه</h4>
+            <p>مقیاس صفحه، خروجی صدا، وضعیت <code>Do not disturb</code>, و حالت قبلی را بخوانید؛ هر تغییر موقت بازگردانده شود.</p>
+            <ol>
+              <li>با <kbd>Win</kbd> + <kbd>I</kbd> وارد <code>Settings → System → Display</code> شوید؛ اگر دو نمایشگر دارید، نمایشگر درست را انتخاب کنید.</li>
+              <li>در <code>Scale</code> درصد فعلی و گزینه <code>Recommended</code> را بخوانید؛ مقدار اولیه یادداشت شود.</li>
+              <li>اگر تغییر موقت امن است، یک مقیاس آماده را انتخاب کنید؛ فرق متن/آیکون‌ها ببینید؛ مقدار اولیه برگردانده شود؛ <code>Resolution</code> یا مقیاس سفارشی تغییر نکند.</li>
+              <li>به <code>Settings → System → Sound</code> بروید؛ در <code>Output</code>, <code>Choose where to play sound</code> را باز کنید؛ دستگاه فعلی خروجی را شناسایی کنید؛ <code>Input</code> مربوط به میکروفون است.</li>
+              <li>با <kbd>Win</kbd> + <kbd>A</kbd> نوار صدای پخش را ببینید؛ حجم را بدون نیاز تغییر ندهید؛ اگر هدفون دارید خروجی درست را بررسی کنید.</li>
+              <li>با <kbd>Win</kbd> + <kbd>N</kbd> <code>Notifications</code> را باز کنید؛ وضعیت زنگ <code>Do not disturb</code> را بخوانید؛ اگر تغییر می‌دهید حالت قبلی برگردانده شود؛ <code>Settings → System → Notifications</code> مسیر جایگزین است.</li>
+              <li>توضیح دهید <code>Do not disturb</code> بلندگو را قطع نمی‌کند.</li>
+              <li>حالت اولیه را برگردانید و گزارش کنید.</li>
+            </ol>
+            <pre><code>درصد Scale فعلی: ...
+درصد Recommended: ...
+تغییر موقت انجام شد؟: خیر / بله و برگشت به ...
+خروجی صدای فعلی: ...
+تفاوت Output و Input: ...
+میکروفون به‌اشتباه تغییر نکرد؟: ...
+وضعیت Do not disturb: روشن / خاموش
+حالت اولیه برگشت؟: بله
+بلندگو با Do not disturb قطع نشد؟: بله</code></pre>
+          </div>
+
+          <div class="lesson-section result-box">
+            <h4>نتیجهٔ ملموس</h4>
+            <p><code>display-report.txt</code> شامل <code>Scale</code>, <code>Recommended</code>, بازگشت تغییر موقت، خروجی صدا، فرق <code>Output</code>/<code>Input</code>, وضعیت <code>Do not disturb</code>, بازگشت حالت اولیه و تأیید اینکه بلندگو قطع نشده.</p>
+          </div>
+
+          <div class="lesson-section">
+            <h4>معیارهای قابل مشاهده</h4>
+            <ul class="criteria">
+              <li><code>Settings → System → Display</code> درست باز شده.</li>
+              <li><code>Scale</code> و <code>Recommended</code> درست خوانده شده.</li>
+              <li>اگر تغییر موقت انجام شده، مقدار اولیه برگشته.</li>
+              <li><code>Settings → System → Sound</code>, <code>Output</code>, <code>Choose where to play sound</code> درست استفاده شده.</li>
+              <li>فرق <code>Output</code> و <code>Input</code> درست گفته شده.</li>
+              <li><kbd>Win</kbd> + <kbd>A</kbd> نوار صدا را باز کرده و میکروفون را اشتباه نگرفته.</li>
+              <li><kbd>Win</kbd> + <kbd>N</kbd>, <code>Do not disturb</code>, <code>Notifications</code> درست استفاده شده.</li>
+              <li>وضعیت قبلی اعلان‌ها برگشته و بلندگو قطع نشده.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="scoring">
+      <div class="container">
+        <h2 class="section-title">نمره‌دهی ۰ تا ۲</h2>
+        <p class="section-subtitle">برای هر درس، ۴ معیار اصلی را نمره دهید. حداکثر هر درس ۸، حداکثر کل ۴۰.</p>
+
+        <div class="table-wrap" style="margin-bottom:18px">
+          <table>
+            <thead>
+              <tr><th>معیار</th><th>۲ امتیاز</th><th>۱ امتیاز</th><th>۰ امتیاز</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>انجام وظیفه</td><td>همه مراحل اصلی درست انجام شده</td><td>با کمک کم یا یک خطای قابل جبران</td><td>وظیفه انجام نشده یا خطای اصلی</td></tr>
+              <tr><td>نتیجهٔ ملموس</td><td>نتیجه کامل، قابل بازبینی و صحیح است</td><td>نتیجه ناقص یا بخشی صحیح است</td><td>نتیجه قابل ارزیابی نیست</td></tr>
+              <tr><td>مسیر/میانبر درست</td><td>میانبرها و مسیرهای اصلی درس درست استفاده شده</td><td>با روش جایگزین امن انجام شده</td><td>مسیر/میانبر اشتباه است</td></tr>
+              <tr><td>ایمنی و بازگشت</td><td>داده ایمن، بدون اطلاعات شخصی، حالت اولیه برگشته</td><td>کمی ناقص اما بدون آسیب یا افشا</td><td>آسیب، افشای اطلاعات، حذف دائمی، تغییر شبکه/حساب یا عدم بازگشت</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="score-form no-print" id="scoreForm">
+          <div class="notice warn">
+            <label class="check-item" style="padding:0;border:0;background:transparent">
+              <input type="checkbox" id="safetyViolation">
+              <span><strong>نقض ایمنی شدید</strong> — حذف دائمی، تغییر فایل واقعی، تغییر شبکه/حساب، خروج واقعی، افشای رمز/پین/اطلاعات شخصی، یا استفاده از <kbd>Shift</kbd> + <kbd>Delete</kbd> روی فایل واقعی. هر نقض ایمنی شدید حتی با نمره بالا: رد / نیاز به نظارت معلم.</span>
+            </label>
+          </div>
+
+          <div class="score-lesson" data-lesson="desktop">
+            <h3>۱. desktop — دسکتاپ و منوی استارت</h3>
+            <div class="criterion"><span class="name">انجام وظیفه</span><span class="radio-group" data-criterion="c1"><label><input type="radio" name="score-desktop-c1" value="0" checked>۰</label><label><input type="radio" name="score-desktop-c1" value="1">۱</label><label><input type="radio" name="score-desktop-c1" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">نتیجهٔ ملموس</span><span class="radio-group" data-criterion="c2"><label><input type="radio" name="score-desktop-c2" value="0" checked>۰</label><label><input type="radio" name="score-desktop-c2" value="1">۱</label><label><input type="radio" name="score-desktop-c2" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">مسیر/میانبر درست</span><span class="radio-group" data-criterion="c3"><label><input type="radio" name="score-desktop-c3" value="0" checked>۰</label><label><input type="radio" name="score-desktop-c3" value="1">۱</label><label><input type="radio" name="score-desktop-c3" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">ایمنی و بازگشت</span><span class="radio-group" data-criterion="c4"><label><input type="radio" name="score-desktop-c4" value="0" checked>۰</label><label><input type="radio" name="score-desktop-c4" value="1">۱</label><label><input type="radio" name="score-desktop-c4" value="2">۲</label></span></div>
+          </div>
+
+          <div class="score-lesson" data-lesson="search">
+            <h3>۲. search — جستجو و دسترسی سریع</h3>
+            <div class="criterion"><span class="name">انجام وظیفه</span><span class="radio-group" data-criterion="c1"><label><input type="radio" name="score-search-c1" value="0" checked>۰</label><label><input type="radio" name="score-search-c1" value="1">۱</label><label><input type="radio" name="score-search-c1" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">نتیجهٔ ملموس</span><span class="radio-group" data-criterion="c2"><label><input type="radio" name="score-search-c2" value="0" checked>۰</label><label><input type="radio" name="score-search-c2" value="1">۱</label><label><input type="radio" name="score-search-c2" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">مسیر/میانبر درست</span><span class="radio-group" data-criterion="c3"><label><input type="radio" name="score-search-c3" value="0" checked>۰</label><label><input type="radio" name="score-search-c3" value="1">۱</label><label><input type="radio" name="score-search-c3" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">ایمنی و بازگشت</span><span class="radio-group" data-criterion="c4"><label><input type="radio" name="score-search-c4" value="0" checked>۰</label><label><input type="radio" name="score-search-c4" value="1">۱</label><label><input type="radio" name="score-search-c4" value="2">۲</label></span></div>
+          </div>
+
+          <div class="score-lesson" data-lesson="files">
+            <h3>۳. files — مدیریت فایل و پوشه</h3>
+            <div class="criterion"><span class="name">انجام وظیفه</span><span class="radio-group" data-criterion="c1"><label><input type="radio" name="score-files-c1" value="0" checked>۰</label><label><input type="radio" name="score-files-c1" value="1">۱</label><label><input type="radio" name="score-files-c1" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">نتیجهٔ ملموس</span><span class="radio-group" data-criterion="c2"><label><input type="radio" name="score-files-c2" value="0" checked>۰</label><label><input type="radio" name="score-files-c2" value="1">۱</label><label><input type="radio" name="score-files-c2" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">مسیر/میانبر درست</span><span class="radio-group" data-criterion="c3"><label><input type="radio" name="score-files-c3" value="0" checked>۰</label><label><input type="radio" name="score-files-c3" value="1">۱</label><label><input type="radio" name="score-files-c3" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">ایمنی و بازگشت</span><span class="radio-group" data-criterion="c4"><label><input type="radio" name="score-files-c4" value="0" checked>۰</label><label><input type="radio" name="score-files-c4" value="1">۱</label><label><input type="radio" name="score-files-c4" value="2">۲</label></span></div>
+          </div>
+
+          <div class="score-lesson" data-lesson="network">
+            <h3>۴. network — اینترنت و حساب کاربری</h3>
+            <div class="criterion"><span class="name">انجام وظیفه</span><span class="radio-group" data-criterion="c1"><label><input type="radio" name="score-network-c1" value="0" checked>۰</label><label><input type="radio" name="score-network-c1" value="1">۱</label><label><input type="radio" name="score-network-c1" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">نتیجهٔ ملموس</span><span class="radio-group" data-criterion="c2"><label><input type="radio" name="score-network-c2" value="0" checked>۰</label><label><input type="radio" name="score-network-c2" value="1">۱</label><label><input type="radio" name="score-network-c2" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">مسیر/میانبر درست</span><span class="radio-group" data-criterion="c3"><label><input type="radio" name="score-network-c3" value="0" checked>۰</label><label><input type="radio" name="score-network-c3" value="1">۱</label><label><input type="radio" name="score-network-c3" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">ایمنی و بازگشت</span><span class="radio-group" data-criterion="c4"><label><input type="radio" name="score-network-c4" value="0" checked>۰</label><label><input type="radio" name="score-network-c4" value="1">۱</label><label><input type="radio" name="score-network-c4" value="2">۲</label></span></div>
+          </div>
+
+          <div class="score-lesson" data-lesson="display">
+            <h3>۵. display — صفحه، صدا و اعلان‌ها</h3>
+            <div class="criterion"><span class="name">انجام وظیفه</span><span class="radio-group" data-criterion="c1"><label><input type="radio" name="score-display-c1" value="0" checked>۰</label><label><input type="radio" name="score-display-c1" value="1">۱</label><label><input type="radio" name="score-display-c1" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">نتیجهٔ ملموس</span><span class="radio-group" data-criterion="c2"><label><input type="radio" name="score-display-c2" value="0" checked>۰</label><label><input type="radio" name="score-display-c2" value="1">۱</label><label><input type="radio" name="score-display-c2" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">مسیر/میانبر درست</span><span class="radio-group" data-criterion="c3"><label><input type="radio" name="score-display-c3" value="0" checked>۰</label><label><input type="radio" name="score-display-c3" value="1">۱</label><label><input type="radio" name="score-display-c3" value="2">۲</label></span></div>
+            <div class="criterion"><span class="name">ایمنی و بازگشت</span><span class="radio-group" data-criterion="c4"><label><input type="radio" name="score-display-c4" value="0" checked>۰</label><label><input type="radio" name="score-display-c4" value="1">۱</label><label><input type="radio" name="score-display-c4" value="2">۲</label></span></div>
+          </div>
+
+          <div class="score-summary" aria-live="polite">
+            <div>
+              <strong id="scoreTotal">۰</strong> <span>از ۴۰</span>
+              <p id="scoreStatus" style="margin:2px 0 0;color:var(--muted);font-size:13px">نمره اولیه ۰؛ بعد از نمره‌دهی به‌روزرسانی می‌شود.</p>
+              <div class="progress" aria-hidden="true"><span id="scoreBar"></span></div>
+            </div>
+            <div class="actions no-print">
+              <button class="btn soft" type="button" id="resetScore">پاک‌کردن نمره</button>
+              <button class="btn primary" type="button" id="saveScore">ذخیره محلی</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="notice" style="margin-top:16px">
+          <strong>تصمیم:</strong>
+          ۳۲ تا ۴۰ + بدون نقض ایمنی = قبول؛
+          ۲۴ تا ۳۱ + بدون نقض ایمنی = قبول با مرور؛
+          کمتر از ۲۴ = نیاز به تمرین مجدد؛
+          هر نقض ایمنی شدید = رد / نیاز به نظارت معلم.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="container">
+        <h2 class="section-title">چک‌لیست کارنامه</h2>
+        <p class="section-subtitle">تیک‌ها فقط در مرورگر شما ذخیره می‌شوند و هیچ اطلاعاتی به سرور فرستاده نمی‌شود.</p>
+        <div class="checklist" id="checklistItems">
+          <label class="check-item"><input type="checkbox" data-save="desktop-note"><span><code>desktop-note.txt</code>, <code>desktop-report.txt</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="search-crop"><span><code>search-crop.png</code>, <code>search-report.txt</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="files-folder"><span><code>Documents\ارزیابی-ویندوز</code> with <code>اصل</code>, <code>نسخه‌ها</code>, <code>گزارش</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="note-original"><span><code>note.txt</code> in <code>اصل</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="note-restored"><span>restored <code>note.txt</code> in <code>نسخه‌ها</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="files-report"><span><code>files-report.txt</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="network-report"><span><code>network-report.txt</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="display-report"><span><code>display-report.txt</code></span></label>
+          <label class="check-item"><input type="checkbox" data-save="no-calculator"><span>no calculator task / no calculator question</span></label>
+          <label class="check-item"><input type="checkbox" data-save="no-personal"><span>no personal/sensitive data</span></label>
+          <label class="check-item"><input type="checkbox" data-save="no-permanent"><span>no permanent setting changes</span></label>
+          <label class="check-item"><input type="checkbox" data-save="no-data-loss"><span>no data loss</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="report">
+      <div class="container">
+        <h2 class="section-title">قالب گزارش قابل تحویل</h2>
+        <p class="section-subtitle">این فیلدها را برای هر دانش‌آموز پر کنید؛ هیچ اطلاعات شخصی لازم نیست. متن باقی می‌ماند اما ذخیره نمی‌شود.</p>
+        <div class="template no-print">
+          <textarea id="studentName" placeholder="نام مستعار دانش‌آموز (اختیاری؛ نام واقعی ننویسید)"></textarea>
+          <textarea id="lessonNotes" placeholder="نکات مشاهده‌شده، خطاهای قابل جبران، و مرور مجدد..."></textarea>
+          <textarea id="evidenceList" placeholder="فایل‌های خروجی: desktop-report.txt, search-crop.png, search-report.txt, files-report.txt, network-report.txt, display-report.txt"></textarea>
+        </div>
+        <pre id="printableReport"><code>کارنامهٔ ارزیابی عملکردی پنج درس اول
+
+دانش‌آموز: [نام مستعار اختیاری]
+نمره: ___/40
+وضعیت: قبول / قبول با مرور / نیاز به تمرین مجدد / رد
+نقض ایمنی: خیر / بله
+ماشین‌حساب: استفاده نشده
+اطلاعات شخصی: ثبت نشده
+تنظیمات واقعی: بدون تغییر یا بازگردانده شده
+فایل واقعی: تغییر نکرده
+
+پیام تسهیلگر:
+آفرین! کارهای واقعی، ایمن و قابل بازبینی است. هر خطا یک قدم برای بهتر شدن بعدی است.</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    سایت استاتیک و مستقل؛ بدون نیاز به سرور یا اینترنت. همه خروجی‌ها باید ایمن، مشخص و قابل ارزیابی باشند. آفرین!
+  </footer>
+
+  <script>
+    (function(){
+      const fa=value=>String(value).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+      const form=document.getElementById('scoreForm');
+      const totalEl=document.getElementById('scoreTotal');
+      const statusEl=document.getElementById('scoreStatus');
+      const bar=document.getElementById('scoreBar');
+      const safety=document.getElementById('safetyViolation');
+      const STORAGE_KEY='amoozesh-evaluation-site-v1';
+
+      function currentScore(){
+        let total=0;
+        form.querySelectorAll('input[name^="score-"]:checked').forEach(input=>{total+=Number(input.value)||0;});
+        return total;
+      }
+      function statusFor(total,violation){
+        if(violation)return 'رد / نیاز به نظارت معلم؛ نقض ایمنی شدید.';
+        if(total>=32)return 'قبول؛ آفرین!';
+        if(total>=24)return 'قبول با مرور.';
+        return 'نیاز به تمرین مجدد.';
+      }
+      function updateScore(){
+        const total=currentScore();
+        totalEl.textContent=fa(total);
+        statusEl.textContent=statusFor(total,safety.checked);
+        bar.style.width=(total/40*100).toFixed(1)+'%';
+      }
+      function save(){
+        const data={score:currentScore(),safetyViolation:safety.checked,form:Array.from(form.elements).map(el=>{if(!el.name)return null;if(el.type==='radio')return {name:el.name,value:el.value,checked:el.checked};if(el.type==='checkbox')return {name:el.name||el.id,checked:el.checked};return {name:el.name||el.id,value:el.value};}).filter(Boolean)};
+        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(_){}
+      }
+      function restore(){
+        let data=null;
+        try{data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(_){}
+        if(!data)return;
+        if(typeof data.safetyViolation==='boolean')safety.checked=data.safetyViolation;
+        if(Array.isArray(data.form)){
+          data.form.forEach(item=>{
+            if(!item.name)return;
+            if(item.name==='safetyViolation'){safety.checked=!!item.checked;return;}
+            const targets=form.querySelectorAll('[name="'+item.name.replace(/"/g,'')+'"]');
+            if(!targets.length)return;
+            targets.forEach(el=>{
+              if(el.type==='radio'){
+                el.checked=el.value===String(item.value)&&!!item.checked;
+              }else if(el.type==='checkbox'){
+                el.checked=!!item.checked;
+              }else if(item.value!==undefined){
+                el.value=item.value;
+              }
+            });
+          });
+        }
+        updateScore();
+      }
+
+      form.addEventListener('change',()=>{updateScore();save();});
+      document.getElementById('saveScore').addEventListener('click',()=>{save();statusEl.textContent='نمره به‌صورت محلی ذخیره شد.';});
+      document.getElementById('resetScore').addEventListener('click',()=>{form.reset();updateScore();try{localStorage.removeItem(STORAGE_KEY);}catch(_){}});
+      document.getElementById('printBtn').addEventListener('click',()=>window.print());
+      document.getElementById('contrastBtn').addEventListener('click',()=>{
+        const on=document.documentElement.classList.toggle('high-contrast');
+        document.getElementById('contrastBtn').setAttribute('aria-pressed',String(on));
+      });
+
+      const checklistKey='amoozesh-evaluation-checklist-v1';
+      function saveChecklist(){
+        const values={};
+        document.querySelectorAll('#checklistItems input[data-save]').forEach(input=>{values[input.dataset.save]=input.checked;});
+        try{localStorage.setItem(checklistKey,JSON.stringify(values));}catch(_){}
+      }
+      function restoreChecklist(){
+        let values=null;
+        try{values=JSON.parse(localStorage.getItem(checklistKey)||'null');}catch(_){}
+        if(!values)return;
+        document.querySelectorAll('#checklistItems input[data-save]').forEach(input=>{input.checked=!!values[input.dataset.save];});
+      }
+      document.getElementById('checklistItems').addEventListener('change',saveChecklist);
+
+      restore();
+      restoreChecklist();
+      updateScore();
+    })();
+  </script>
+</body>
+</html>
